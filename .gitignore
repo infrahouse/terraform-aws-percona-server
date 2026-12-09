@@ -4,6 +4,7 @@
 /tf-apply-trace.txt
 /.claude/*.local.json
 /.terraform/
+/.terraform.lock.hcl
 __pycache__
 .build
 .claude/reviews/

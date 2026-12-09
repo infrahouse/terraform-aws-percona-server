@@ -15,13 +15,17 @@ make bootstrap                              # Install Python deps (pip, setuptoo
 make format                                 # Format Terraform (terraform fmt -recursive) and Python (black tests)
 make lint                                   # Check formatting without modifying files
 make docs                                   # Regenerate terraform-docs in README.md
-make test                                   # Full test suite (all AWS provider versions)
+make test                                   # What CI runs: terraform init -backend=false + validate (no AWS)
+make test-clean TEST_SELECTOR=aws          # Full test suite (all AWS provider versions)
 make test-keep                              # Run tests, keep infrastructure for debugging
 make test-keep TEST_SELECTOR=aws-6          # Test only AWS provider v6
 make test-keep TEST_SELECTOR=aws-5          # Test only AWS provider v5
 make test-clean                             # Run tests and destroy resources (run before PRs)
 make release-patch                          # Bump patch version, update CHANGELOG, create tag
 ```
+
+CI (`.github/workflows/terraform-CI.yml`) calls infrahouse/workflows' module CI with no inputs: `make bootstrap`,
+`make lint`, `make test`, as `percona-server-tester`. Its `make test` validates; it runs no integration test.
 
 Tests are parameterized pytest integration tests that deploy real AWS infrastructure. They run against both AWS provider v5 (`~> 5.62`) and v6 (`~> 6.0`). Test root module lives in `test_data/percona-server/`.
 
