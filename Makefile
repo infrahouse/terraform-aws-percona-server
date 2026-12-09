@@ -33,12 +33,12 @@ bootstrap: install-hooks ## Bootstrap the development environment
 	pip install -U "setuptools ~= 80.0"
 	pip install -r requirements.txt
 
+# make test is what CI runs: a stub, terraform init -backend=false and terraform validate, with no AWS. The
+# integration tests, which create AWS resources, run with make test-clean or make test-keep.
 .PHONY: test
-test:  ## Run tests on the module
-	pytest -xvvs \
-		--aws-region=${TEST_REGION} \
-		--test-role-arn=${TEST_ROLE} \
-		tests/test_module.py
+test:  ## Validate the module, no AWS: terraform init -backend=false, validate (the tests: make test-clean)
+	terraform init -backend=false -input=false
+	terraform validate
 
 .PHONY: test-keep
 test-keep:  ## Run a test and keep resources
