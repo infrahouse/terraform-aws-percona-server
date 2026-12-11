@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-12-11
+
+### Bug Fixes
+
+- Bootstrap with cloud-init 2.4.1, since 2.2.3 can't install ih-puppet on noble (SEC-46 slice 6)
+
+### Styling
+
+- Black formats tests/test_module.py, so make lint passes (SEC-46)
+
+### Testing
+
+- Make test validates the module, with no AWS; the integration tests stay in test-clean and test-keep (SEC-46)
+
+### Ci
+
+- CI is infrahouse/workflows' module CI, called with no inputs (SEC-46)
+
 ## [0.6.0] - 2026-03-05
 
 ### Ci
